@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Minhajul Islam, research</title>
+<meta name="claude:search" content="Minimal academic portfolio of Minhajul Islam, who studies machine learning for healthcare. The first screen is a working test report: switch the version, or count the skipped recordings, and watch the score change. Below are a draggable skeleton, a gaze illustration, a cyberattack traffic simulation, publications with copyable BibTeX, and contact details. White page, cobalt squares. Also: researcher homepage, academic website.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Minhajul Islam studies how machine learning can measure human movement in healthcare: stroke rehabilitation and autism assessment.">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#research">Skip to research</a>
+<header class="wrap bar">
+  <a class="name" href="#top">Minhajul Islam</a>
+  <nav aria-label="Main"><a href="#research">Research</a><a href="#publications">Publications</a><a href="#contact">Contact</a></nav>
+  <button id="open" class="jump" type="button" aria-haspopup="dialog">Jump to <kbd>/</kbd></button>
+</header>
+
+<main id="top">
+<section class="wrap hero">
+  <h1>I study machine learning for healthcare: how to measure human movement, and when a model's answer deserves trust.</h1>
+
+  <div class="run" id="run">
+    <div class="ask"><h2 id="lead">This model looks 91.3% accurate. Count the recordings it skipped.</h2>
+    <label class="sw"><input type="checkbox" id="count" role="switch"><span class="track" aria-hidden="true"></span><span>Count skipped recordings</span></label></div>
+    <div class="score"><output id="pct" class="pct" for="count methods">91.3%</output>
+      <div><p id="tally" class="tally">21 correct, 2 wrong, 11 skipped</p><p id="say" class="say" aria-live="polite">11 difficult recordings never reached the score.</p></div></div>
+    <div id="cells" class="cells" role="img" aria-label="34 stroke patient recordings, one square each"></div>
+    <div id="methods" class="methods" role="group" aria-label="Version"></div>
+    <p class="fine">Real results from my stroke study. Each square is one of 34 patient recordings, grouped by outcome. Development results from nine patients.</p>
+  </div>
+</section>
+
+<section class="wrap" id="research">
+  <h2 class="big">Questions I work on</h2>
+  <div class="qs">
+    <div><h3>Which movement is this?</h3><p>Recognizing rehabilitation exercises and daily activities from 3D pose, on people the model has never seen.</p></div>
+    <div><h3>What does behavior reveal?</h3><p>Combining body movement, head movement and gaze into measures that support autism assessment.</p></div>
+    <div><h3>When should a language model say it doesn't know?</h3><p>In my stroke work, skipped cases made a weak method look strong. I want to study the same problem in large language models that answer clinical questions.</p></div>
+    <div><h3>Can movement data become words a therapist can check?</h3><p>I want to connect movement and gaze measurements to language models, so that a score comes with a short explanation and the evidence behind it.</p></div>
+  </div>
+  <p class="also">The two language model questions are where I want to go next. My first work with text was a course project that <a href="https://github.com/MinhajAshik/depression-text-classification" rel="noopener">classifies short posts about depression</a>.</p>
+</section>
+
+<section class="wrap work" id="stroke">
+  <div class="head"><h2 class="big">Recognizing reaching exercises after stroke</h2><p class="meta">Independent research, 2026 to present<br><span class="paper-status">Manuscript in preparation</span></p></div>
+  <div class="body">
+    <p class="open">A system has to know which exercise a patient attempted before it can count repetitions or judge quality. I am building an interpretable method that does this from Kinect recordings, so that every answer can be traced and checked.</p>
+    <dl class="finds">
+      <div><dt data-up="32">32 of 34</dt><dd>patient recordings can now be used by the method. The first version could use only 23.</dd></div>
+      <div><dt data-up="27">27 of 34</dt><dd>are recognized correctly by the current version, with each patient tested on a system that never saw them.</dd></div>
+      <div><dt data-up="3">3 patients</dt><dd>account for all seven remaining mistakes.</dd></div>
+    </dl>
+    <p class="fine">Data: Toronto Rehab Stroke Pose Dataset, 149 recordings from 10 healthy participants and 9 stroke survivors. The method will be described in the paper.</p>
+  </div>
+</section>
+
+<section class="wrap work" id="autism">
+  <div class="head"><h2 class="big">Estimating autism severity during robot-enhanced therapy</h2><p class="meta">With Prof. Md Atiqur Rahman Ahad and colleagues<br><a href="https://doi.org/10.1109/TNSRE.2025.3546519" rel="noopener">IEEE TNSRE, 2025</a> and <a href="https://doi.org/10.24466/pacbfsa.35.0_D-4" rel="noopener">BMFSA, 2022</a></p></div>
+  <div class="body">
+    <p class="open">How a child moves and where they look can help estimate autism severity. We worked with skeleton, head-movement and gaze data from 61 children in the DREAM dataset. These are the two experiments I ran.</p>
+    <div class="exps">
+      <figure>
+        <h3>Do joints that aren't connected matter?</h3>
+        <svg id="body" viewBox="0 0 400 390" role="img" aria-label="Upper body drawn as ten joints, with lines between pairs of joints. The joints can be dragged."></svg>
+        <div class="methods" id="pairs" role="group" aria-label="Joint pairs"></div>
+        <figcaption><p id="pairsay"></p><p class="fine">Drag a joint to see which distances change. Schematic drawing.</p></figcaption>
+      </figure>
+      <figure>
+        <h3>Where does a child look during therapy?</h3>
+        <svg id="gaze" viewBox="0 0 400 390" role="img" aria-label="Illustration of gaze points around a therapy partner"></svg>
+        <div class="methods" id="partner" role="group" aria-label="Therapy partner"></div>
+        <figcaption><p id="gazesay"></p><p class="fine">Illustration of the finding. The dots are drawn by the page, not measured from a child.</p></figcaption>
+      </figure>
+    </div>
+    <dl class="finds stats">
+      <div><dt data-up="97.36">97.36%</dt><dd>accuracy for autism level with the full framework</dd></div>
+      <div><dt data-up="95.56">95.56%</dt><dd>F1 score for autism level</dd></div>
+      <div><dt data-up="61">61 children</dt><dd>in the DREAM dataset</dd></div>
+    </dl>
+    <p class="fine">Team results, as reported in the 2025 paper. I also reviewed the literature and wrote several sections of both papers.</p>
+  </div>
+</section>
+
+<section class="wrap work" id="attacks">
+  <div class="head"><h2 class="big">One system to catch two kinds of cyberattack</h2><p class="meta">Undergraduate thesis work, with four co-authors<br><a href="https://doi.org/10.5120/ijca2021921428" rel="noopener">IJCA, 2021</a></p></div>
+  <div class="body">
+    <p class="open">A DDoS attack floods a server until it stops. A SQL injection hides a command inside an ordinary form. We proposed one system that watches for both.</p>
+    <figure class="traffic">
+      <svg id="net" role="img" aria-label="Requests travel from left to right through a traffic check and an input check to a server. Attacks are stopped at the checks."></svg>
+      <div class="methods" id="attack" role="group" aria-label="Traffic"></div>
+      <figcaption><p id="netsay"></p><p class="fine">Simulated traffic that shows the design, not its measured performance.</p></figcaption>
+    </figure>
+    <div class="test">
+      <div class="ask"><h3>Then we tested the DDoS detectors on data they had not seen</h3>
+      <label class="sw"><input type="checkbox" id="fresh" role="switch"><span class="track" aria-hidden="true"></span><span>Use the unseen test set</span></label></div>
+      <div id="bars" class="bars"></div>
+      <p id="barsay" class="say" aria-live="polite"></p>
+      <p class="fine">Accuracy on the NSL-KDD dataset, from Tables 2 and 3 of the paper: 125,973 training records and 22,544 test records. The published tests cover DDoS detection. SQL injection testing was left for later work.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="publications">
+  <h2 class="big">Publications</h2>
+  <ol class="pubs">
+    <li><span class="yr">2025</span><div><h3><a href="https://doi.org/10.1109/TNSRE.2025.3546519" rel="noopener">Automated Autism Assessment With Multimodal Data and Ensemble Learning: A Scalable and Consistent Robot-Enhanced Therapy Framework</a></h3><p>I. Hassan, N. Nahid, <b>M. Islam</b>, S. Hossain, B. Schuller, M. A. R. Ahad</p><p>IEEE Transactions on Neural Systems and Rehabilitation Engineering, vol. 33, pp. 1191–1201. 21 citations.</p></div><button type="button" data-bib="0">Copy BibTeX</button></li>
+    <li><span class="yr">2022</span><div><h3><a href="https://doi.org/10.24466/pacbfsa.35.0_D-4" rel="noopener">Sensor-based Severity Estimation of Autism Spectrum Disorder to Aid Robot-enhanced Therapy</a></h3><p>I. Hassan, <b>M. Islam</b>, N. Nahid, S. Hossain, M. A. R. Ahad</p><p>Annual Conference of the Biomedical Fuzzy Systems Association, vol. 35, D-4. 2 citations.</p></div><button type="button" data-bib="1">Copy BibTeX</button></li>
+    <li><span class="yr">2021</span><div><h3><a href="https://doi.org/10.5120/ijca2021921428" rel="noopener">A Proposed Technique for Simultaneously Detecting DDoS and SQL Injection Attacks</a></h3><p>I. Hashem, <b>M. Islam</b>, S. M. Haque, Z. I. Jabed, N. Sakib</p><p>International Journal of Computer Applications, vol. 183, no. 11, pp. 50–57. 8 citations.</p></div><button type="button" data-bib="2">Copy BibTeX</button></li>
+    <li id="wip"><span class="yr">Next</span><div><h3>Coverage and Selection Bias in Skeleton-Based Recognition of Post-Stroke Reaching: A Patient-Held-Out Study</h3><p>Working title. <span class="paper-status">Manuscript in preparation</span></p></div></li>
+  </ol>
+  <p class="fine">Citation counts from Google Scholar, November 2026.</p>
+</section>
+
+<section class="wrap" id="background">
+  <div class="cols">
+    <div><h2 class="mid">I also build production software</h2>
+      <p>I have worked as a software engineer since 2022, on banking, travel and payment systems. It taught me to test, trace and measure everything, and I do research the same way.</p>
+      <ul class="jobs"><li><b>BRAC Bank PLC</b><span>Associate Manager, Technology</span><span>Oct 2026 to present</span></li><li><b>Inument Solutions</b><span>Senior Software Engineer</span><span>Jul to Aug 2026</span></li><li><b>Technonext Software</b><span>Software Engineer</span><span>Aug 2023 to Jun 2026</span></li><li><b>Intercloud</b><span>Software Engineer</span><span>Feb 2022 to Jul 2023</span></li></ul></div>
+    <div><h2 class="mid">Education and tools</h2>
+      <p><b>B.Sc. in Computer Science and Engineering</b><br>Ahsanullah University of Science and Technology, Dhaka, 2017 to January 2022</p>
+      <p><b>Research tools</b><br>Python, PyTorch, TensorFlow, scikit-learn, NumPy, pandas</p>
+      <p><b>Methods</b><br>Pose and trajectory analysis, multimodal and ensemble learning, subject-wise validation, error auditing</p></div>
+  </div>
+</section>
+</main>
+
+<footer class="end" id="contact"><div class="wrap">
+  <img src="minhajul.jpg" alt="Portrait of Minhajul Islam" width="495" height="490">
+  <div><h2>Working on movement, rehabilitation or behavior? Write to me.</h2>
+  <p><a class="mail" href="mailto:minhajulislama@gmail.com">minhajulislama@gmail.com</a></p>
+  <p class="links"><a id="cv" href="Minhajul_Islam_CV.pdf">CV</a><a href="https://scholar.google.com/citations?user=qoPEr4EAAAAJ&amp;hl=en" rel="noopener">Google Scholar</a><a href="https://orcid.org/0009-0005-6313-8706" rel="noopener">ORCID</a><a href="https://github.com/MinhajAshik" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/minhajul-islam-ashik-9359191aa/" rel="noopener">LinkedIn</a></p></div>
+</div></footer>
+
+<dialog id="pal" aria-label="Jump to a section or link">
+  <input id="find" type="text" placeholder="Type a section, paper or link" autocomplete="off" spellcheck="false" maxlength="60" aria-label="Search this page" aria-controls="hits">
+  <ul id="hits"></ul>
+  <p class="fine">Arrow keys to move, Enter to go, Esc to close</p>
+</dialog>
+</body>
+</html>
