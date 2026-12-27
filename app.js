@@ -336,7 +336,7 @@ document.querySelectorAll('[data-bib]').forEach(b => b.addEventListener('click',
 
 /* Jump menu */
 const places = [
-  ['Test report', '#run'], ['Research questions', '#research'], ['Stroke rehabilitation', '#stroke'], ['Autism assessment', '#autism'], ['DDoS and SQL injection', '#attacks'],
+  ['Test report', '#run'], ['Research questions', '#research'], ['Large language models (LLMs)', '#llm'], ['Stroke rehabilitation', '#stroke'], ['Autism assessment', '#autism'], ['DDoS and SQL injection', '#attacks'],
   ['Publications', '#publications'], ['Software and education', '#background'], ['Contact', '#contact'],
   ['CV', $('cv').href], ...[...document.querySelectorAll('.links a:not(#cv)')].map(a => [a.textContent, a.href]),
   ...[...document.querySelectorAll('.pubs h3 a')].map(a => [a.textContent, a.href])
