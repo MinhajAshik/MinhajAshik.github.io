@@ -72,15 +72,15 @@
       </figure>
       <figure>
         <h3>Where does a child look during therapy?</h3>
-        <svg id="gaze" viewBox="0 0 400 390" role="img" aria-label="Illustration of gaze points around a therapy partner"></svg>
+        <svg id="gaze" viewBox="0 0 400 390" role="img" aria-label="How far gaze strayed around a therapy partner, with the robot and with a human therapist"></svg>
         <div class="methods" id="partner" role="group" aria-label="Therapy partner"></div>
-        <figcaption><p id="gazesay"></p><p class="fine">Illustration of the finding. The dots are drawn by the page, not measured from a child.</p></figcaption>
+        <figcaption><p id="gazesay"></p><p class="fine">The shaded area is drawn to scale from the averages in Table VII of the 2025 paper. The dashed line shows the other partner. The dots only illustrate the spread.</p></figcaption>
       </figure>
     </div>
     <dl class="finds stats">
-      <div><dt data-up="97.36">97.36%</dt><dd>accuracy for autism level with the full framework</dd></div>
-      <div><dt data-up="95.56">95.56%</dt><dd>F1 score for autism level</dd></div>
-      <div><dt data-up="61">61 children</dt><dd>in the DREAM dataset</dd></div>
+      <div><dt data-up="84">84%</dt><dd>accuracy on children the model had not seen, using joint positions and gaze features</dd></div>
+      <div><dt data-up="97.36">97.36%</dt><dd>accuracy after combining that model with gaze maps (F1 score 95.56%)</dd></div>
+      <div><dt data-up="54">54 children</dt><dd>had usable data out of 61. The models trained on 46 and were tested on 8.</dd></div>
     </dl>
     <p class="fine">Team results, as reported in the 2025 paper. I also reviewed the literature and wrote several sections of both papers.</p>
   </div>

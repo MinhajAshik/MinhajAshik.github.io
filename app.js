@@ -135,10 +135,10 @@ names.forEach(k => {
   ['pointerup', 'pointercancel'].forEach(t => dots[k].addEventListener(t, () => { held = null; place(); }));
 });
 place();
-const jointSay = ['Neighboring joints describe how each limb bends.', 'Joints that share no bone describe how the body moves as a whole. I compared both kinds and found that these matter too much to ignore.'];
+const jointSay = ['Neighboring joints describe how each limb bends.', 'Joints that share no bone describe how the body moves as a whole. They made up a large part of the features our model found most useful, too much to ignore.'];
 choices($('pairs'), ['Connected', 'Not connected'], 1, i => { bodySvg.setAttribute('class', i ? 'all' : 'near'); $('pairsay').textContent = jointSay[i]; });
 
-/* Gaze illustration */
+/* Gaze */
 const gazeSvg = $('gaze');
 let seed = 7;
 const rand = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
@@ -161,24 +161,29 @@ function drawPerson(g) {
   shape(g, 'path', { d: 'M190 122 Q200 130 210 122', class: 'smile' });
   shape(g, 'path', { d: 'M188 136 H212 V152 Q262 156 268 204 L276 284 H124 L132 204 Q138 156 188 152 Z', class: 'part' });
 }
+/* Mean horizontal and vertical gaze deviation, Table VII of the 2025 paper. Two units are drawn as one. */
+const strayed = { robot: [202.5, 156.1], person: [213.3, 162.7] };
 let points = [], pointAt = 0;
 function gazeScene(robot) {
   gazeSvg.replaceChildren();
-  seed = robot ? 7 : 11;
+  seed = 7;
   shape(gazeSvg, 'rect', { x: 1, y: 1, width: 398, height: 388, rx: 6, class: 'frame' });
   (robot ? drawRobot : drawPerson)(shape(gazeSvg, 'g', { class: 'who' }));
   shape(gazeSvg, 'path', { d: 'M40 284 H360 L388 336 H12 Z', class: 'desk' });
-  const heat = shape(gazeSvg, 'g', { class: 'heat' });
-  (robot ? [[200, 132, 74, 84], [200, 124, 48, 54], [200, 116, 25, 28]] : [[196, 128, 46, 50], [86, 90, 36, 32], [314, 210, 40, 36], [120, 306, 44, 22]])
-    .forEach(([cx, cy, rx, ry]) => shape(heat, 'ellipse', { cx, cy, rx, ry }));
-  points = Array.from({ length: 46 }, (_, i) => {
-    let x = 200 + 56 * bell(), y = 130 + 62 * bell();
-    if (!robot && i % 3) { x = 24 + 352 * rand(); y = 26 + 320 * rand(); }
-    return shape(gazeSvg, 'circle', { cx: Math.max(14, Math.min(386, x)), cy: Math.max(14, Math.min(376, y)), r: 5, class: calm ? 'look' : 'look off' });
-  });
+  const [now, other] = robot ? [strayed.robot, strayed.person] : [strayed.person, strayed.robot];
+  shape(gazeSvg, 'ellipse', { cx: 200, cy: 170, rx: now[0] / 2, ry: now[1] / 2, class: 'area' });
+  shape(gazeSvg, 'ellipse', { cx: 200, cy: 170, rx: other[0] / 2, ry: other[1] / 2, class: 'other' });
+  const spots = Array.from({ length: 23 }, () => [bell(), bell()]).flatMap(([x, y]) => [[x, y], [-x, -y]]);
+  points = spots.map(([x, y]) => shape(gazeSvg, 'circle', {
+    cx: 200 + now[0] / 2 * Math.max(-1.7, Math.min(1.7, 1.5 * x)),
+    cy: 170 + now[1] / 2 * Math.max(-1.7, Math.min(1.7, 1.5 * y)),
+    r: 5, class: calm ? 'look' : 'look off' }));
   pointAt = calm ? points.length : 0;
 }
-const gazeText = ['With the robot, the children kept their focus on it.', 'With a human therapist, their focus was less on the partner. I concluded that the children focused more on the robot.'];
+const gazeText = [
+  "With the robot, the children's gaze strayed less: 202.5 units sideways and 156.1 up and down, on average.",
+  'With a human therapist it strayed 4 to 5% more: 213.3 and 162.7. This suggests that the children focused better on the robot.'
+];
 choices($('partner'), ['With the robot', 'With a therapist'], 0, i => { gazeScene(i === 0); $('gazesay').textContent = gazeText[i]; });
 let wait = 0;
 if (!calm) whileSeen(gazeSvg, dt => {

@@ -90,7 +90,8 @@ figcaption .fine{margin-top:6px}
 #gaze .eye,#gaze .hair{fill:var(--ink)}
 #gaze .smile{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round}
 #gaze .desk{fill:var(--line)}
-#gaze .heat ellipse{fill:var(--pass);opacity:.17}
+#gaze .area{fill:var(--pass);opacity:.24}
+#gaze .other{fill:none;stroke:var(--fail);stroke-width:2;stroke-dasharray:5 5}
 #gaze .look{fill:var(--pass);stroke:var(--bg);stroke-width:1.5;transition:opacity .3s}
 #gaze .off{opacity:0}
 .stats{border-top:1px solid var(--line);padding-top:26px}
